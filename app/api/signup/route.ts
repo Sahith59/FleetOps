@@ -1,8 +1,10 @@
+import { withBold } from "@boldsec/next";
 import { NextResponse } from "next/server";
+import { resolveCallerId } from "../../lib/bold";
 import { attachSession } from "../../lib/session";
 import { publicUser, users } from "../../lib/data";
 
-export async function POST(request: Request) {
+async function _bold_POST(request: Request) {
   const body = await request.json().catch(() => ({}));
   const name = String(body.name || "New FleetOps User").trim();
   const email = String(body.email || "").trim().toLowerCase();
@@ -31,3 +33,8 @@ export async function POST(request: Request) {
   attachSession(response, user.id);
   return response;
 }
+
+export const POST = withBold(
+  _bold_POST,
+  { resolveCallerId }
+);

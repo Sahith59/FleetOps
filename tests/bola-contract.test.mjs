@@ -31,7 +31,8 @@ test("documents the full 12-route BOLA/IDOR endpoint matrix", () => {
 test("each vulnerable route is authenticated but intentionally not owner-scoped", async () => {
   for (const [path, ownerPattern] of vulnerableRoutes) {
     const route = await readFile(new URL(path, root), "utf8");
-    assert.match(route, /export\s+async\s+function\s+GET/);
+    assert.match(route, /export\s+const\s+GET\s*=\s*withBold/);
+    assert.match(route, /resolveCallerId/);
     assert.match(route, /requireUserResponse/);
     assert.match(route, /Intentional BOLA\/IDOR/);
     assert.match(route, ownerPattern);
